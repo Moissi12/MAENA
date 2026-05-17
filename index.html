@@ -2,140 +2,140 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Pour Maëna 🌌✨</title>
-
-    <!-- Balises OpenGraph pour l'aperçu WhatsApp -->
-    <meta property="og:title" content="Une surprise pour toi Maëna... 🌌✨">
-    <meta property="og:description" content="Explore ma petite galaxie pour découvrir ce que j'ai sur le cœur.">
-    <meta property="og:type" content="website">
-    <meta name="theme-color" content="#ff4081">
-
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --primary: #ff4081;
-            --secondary: #00e5ff;
-            --glass: rgba(15, 15, 35, 0.85);
-        }
+        * { box-sizing: border-box; }
         body { 
             margin: 0; 
             overflow: hidden; 
             background-color: #020208; 
-            font-family: 'Montserrat', sans-serif; 
-            color: white; 
-            background: radial-gradient(circle at center, #0a0a20 0%, #020208 100%);
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            touch-action: none;
+            height: 100vh;
+            height: 100dvh;
         }
-        body::after {
-            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: repeating-linear-gradient(0deg, rgba(0,0,0,0.05) 0px, rgba(0,0,0,0.05) 1px, transparent 1px, transparent 2px);
-            pointer-events: none; z-index: 100; opacity: 0.3;
-        }
-        canvas { display: block; }
+        canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; }
         
-        /* Titre spatial au survol des planètes (Texte 3D simulé) */
-        #spatial-label {
-            position: absolute;
-            font-family: 'Orbitron', sans-serif;
-            color: var(--secondary);
-            font-size: 1.8em;
-            font-weight: 700;
-            letter-spacing: 3px;
-            pointer-events: none;
-            text-shadow: 0 0 15px var(--secondary), 0 0 30px rgba(0, 229, 255, 0.5);
-            display: none;
-            transform: translate(-50%, -100%);
-            z-index: 5;
-            text-transform: uppercase;
-        }
-
-        /* Pop-up design futuriste */
-        .modal {
+        /* Écran d'accueil responsive */
+        #intro-screen {
             position: fixed;
-            top: 50%; left: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            background: var(--glass);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding: 40px;
-            border-radius: 25px;
-            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 64, 129, 0.2);
-            max-width: 450px;
-            text-align: center;
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 10;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .modal.active { transform: translate(-50%, -50%) scale(1); }
-        .modal h3 { 
-            font-family: 'Orbitron', sans-serif;
-            color: var(--primary); 
-            margin-top: 0; 
-            font-size: 2em; 
-            letter-spacing: 2px; 
-            text-shadow: 0 0 15px rgba(255, 64, 129, 0.6);
-        }
-        .modal p { color: #cfd8dc; line-height: 1.8; font-size: 1.1em; font-weight: 300; }
-        
-        .close-btn {
-            background: linear-gradient(135deg, var(--primary), #b030b0);
-            color: white; border: none; 
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.9em;
-            font-weight: bold;
-            padding: 15px 30px; border-radius: 50px; cursor: pointer; margin-top: 25px;
-            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .close-btn:hover { transform: scale(1.05) translateY(-2px); box-shadow: 0 8px 25px rgba(255, 64, 129, 0.6); }
-
-        /* Écran de démarrage (Overlay) */
-        #overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: radial-gradient(circle at center, #0a0a20 0%, #020208 100%);
+            top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh;
+            background-color: #050515;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            z-index: 1000;
-            transition: opacity 1s ease, visibility 1s;
+            z-index: 100;
+            transition: opacity 1s ease, transform 1s ease;
+            padding: 20px;
         }
-        #overlay.hidden {
-            opacity: 0;
-            visibility: hidden;
+        #intro-screen.hidden { opacity: 0; pointer-events: none; transform: scale(1.1); }
+        
+        #intro-screen h1 {
+            color: #ffffff;
+            font-size: clamp(1.5rem, 8vw, 2.5rem); /* S'adapte à la largeur de l'écran */
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(0, 229, 255, 0.6);
         }
-        #overlay h1 {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2em, 8vw, 4em);
-            margin-bottom: 20px;
+        
+        .start-btn {
+            background: linear-gradient(45deg, #ff4081, #00e5ff);
+            color: white; border: none; font-weight: bold; font-size: 1em;
+            padding: 15px 30px; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 64, 129, 0.5);
+            transition: transform 0.3s;
+            width: 85%; max-width: 300px; /* S'adapte à la largeur du mobile */
+            text-align: center;
+        }
+
+        /* Étiquette tactile qui suit le doigt/souris */
+        #spatial-label {
+            position: absolute;
+            color: #ffffff;
+            font-size: 1.2em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            pointer-events: none;
+            text-shadow: 0 0 10px #00e5ff, 0 0 20px #00e5ff;
+            display: none;
+            transform: translate(-50%, -130%);
+            z-index: 5;
+            background: rgba(2, 2, 8, 0.6);
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        /* Pop-up optimisée pour les écrans de téléphones */
+        .modal {
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(8, 8, 20, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(255, 64, 129, 0.5);
+            width: 85%; /* Occupe 85% de la largeur du téléphone */
+            max-width: 400px;
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+            border: 1px solid rgba(255, 64, 129, 0.5);
+        }
+        .modal.active { transform: translate(-50%, -50%) scale(1); }
+        .modal h3 { color: #ff4081; margin-top: 0; font-size: 1.5em; letter-spacing: 1px; text-shadow: 0 0 10px rgba(255,64,129,0.5); }
+        .modal p { color: #e0e0ff; line-height: 1.6; font-size: 1em; text-align: left; max-height: 50vh; overflow-y: auto; }
+        
+        .close-btn {
+            background: linear-gradient(45deg, #ff4081, #00e5ff);
+            color: white; border: none; font-weight: bold; font-size: 0.9em;
+            padding: 12px 24px; border-radius: 12px; cursor: pointer; margin-top: 15px;
+            width: 100%;
+        }
+
+        /* Bouton pour déclencher la pluie d'étoiles */
+        .action-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             color: white;
-            text-shadow: 0 0 20px var(--primary), 0 0 40px var(--primary), 0 0 60px var(--primary);
-            letter-spacing: 10px;
-            animation: pulseText 3s infinite alternate ease-in-out;
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            padding: 12px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 8;
+            display: none; /* Masqué au début */
+            font-size: 0.9em;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+            transition: transform 0.2s, background 0.3s;
         }
-        @keyframes pulseText {
-            from { opacity: 0.8; transform: scale(0.98); }
-            to { opacity: 1; transform: scale(1); }
-        }
+        .action-btn:active { transform: scale(0.9); background: rgba(0, 229, 255, 0.2); }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FontLoader.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/TextGeometry.js"></script>
 </head>
 <body>
 
-    <!-- Écran d'accueil -->
-    <div id="overlay">
-        <h1>MAËNA</h1>
-        <button class="close-btn" onclick="startExperience()">Commencer l'exploration 🌌</button>
+    <div id="intro-screen">
+        <h1>I LOVE YOU</h1>
+        <button class="start-btn" onclick="startExperience()">ENTRER DANS L'UNIVERS 🚀</button>
     </div>
 
-    <!-- Musique d'ambiance (Source libre de droit) -->
-    <audio id="bgMusic" loop>
-        <source src="https://www.chosic.com/wp-content/uploads/2021/07/The-Great-Unknown.mp3" type="audio/mpeg">
+    <button id="meteor-btn" class="action-btn" onclick="triggerMeteorShower()">✨ Pluie d'étoiles</button>
+
+    <audio id="bg-music" loop playsinline>
+        <source src="musique.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="sfx-wind" playsinline>
+        <source src="vent.mp3" type="audio/mpeg">
     </audio>
 
     <div id="spatial-label">TITRE</div>
@@ -148,29 +148,36 @@
 
     <script src="galaxy.js"></script>
     <script>
-        function startExperience() {
-            const overlay = document.getElementById('overlay');
-            const music = document.getElementById('bgMusic');
-            
-            overlay.classList.add('hidden');
-            
-            // Initialise le volume à 0 pour le fondu
-            music.volume = 0;
-            music.play().then(() => {
-                // Augmente le volume progressivement toutes les 100ms
-                let fadeIn = setInterval(() => {
-                    if (music.volume < 0.4) {
-                        music.volume += 0.02;
-                    } else {
-                        clearInterval(fadeIn);
-                    }
-                }, 100);
-            }).catch(err => console.log("Lecture audio bloquée :", err));
+        // Fonction pour déclencher une vibration (Haptic Feedback)
+        function triggerHaptic(duration = 20) {
+            if (window.navigator && window.navigator.vibrate) {
+                window.navigator.vibrate(duration);
+            }
         }
 
+        function startExperience() {
+            triggerHaptic(50); // Vibration un peu plus longue pour le lancement
+            document.getElementById('intro-screen').classList.add('hidden');
+            const music = document.getElementById('bg-music');
+            music.volume = 0.5;
+            music.play().catch(e => console.log("Audio bloqué ou erreur:", e));
+            document.getElementById('meteor-btn').style.display = 'block';
+            initGalaxyAnimation();
+        }
+
+        // Assure que le rendu s'adapte si on tourne le téléphone
+        window.addEventListener('resize', () => {
+            if (typeof renderer !== 'undefined' && typeof camera !== 'undefined') {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+        });
+
         function closeModal() {
+            triggerHaptic(10); // Petit "clic" tactile à la fermeture
             document.getElementById('infoModal').classList.remove('active');
-            isZoomed = false; // Permet à la caméra de revenir à sa position d'origine
+            isZoomed = false;
         }
     </script>
 </body>
